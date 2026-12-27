@@ -1,27 +1,15 @@
-# Cloudflare Workers 部署模板（已与本地版全量对齐，未部署；上线须主人确认）
-# 后端地址用免费 workers.dev：https://chuyi-tg-server.<你的子域>.workers.dev
-# 不绑自有域名、域名不是上线前置；软件内不显示网址，地址由远程配置 serverAddresses 下发、多地址自动切换。
-# 注意：workers.dev 在国内的可用性须主人手机实测，不保证各地区/运营商都能通。
 name = "chuyi-tg-server"
 main = "src/index.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2024-09-23"
 workers_dev = true
-# 不要在这里写自定义域 routes；正式上线前等主人选新域名再绑（可选）。
 
-# 存储：D1 单表 kv 存整库 JSON（schema.sql）；文件存 R2（无 R2 时回退 D1 base64 小文件，上限 1MB）
 [[d1_databases]]
 binding = "DB"
 database_name = "chuyi-tg"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "d916af81-885f-4459-947d-6a6f3d1dfddd"
 
-[[r2_buckets]]
-binding = "FILES"
-bucket_name = "chuyi-tg-files"
-
-# 定时任务 + RSS 自动刷新（scheduled handler）；不配则定时提醒/发布与 RSS 自动刷新不跑
 [triggers]
 crons = ["* * * * *"]
 
 [vars]
-# 非密钥配置可放这里；管理员密码绝不写进文件，用: wrangler secret put ADMIN_PASSWORD
 MAX_FILE_MB = "20"
